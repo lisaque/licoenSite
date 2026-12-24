@@ -94,10 +94,15 @@ ul{list-style:none;margin:0;padding:0}
 .more{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;padding-top:1rem;border-top:1px solid var(--line)}
 .more a{display:inline-block;padding:.625rem 0;color:inherit;text-underline-offset:.25em}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
-@media (prefers-reduced-motion:reduce){.title.playing .echo{animation:none}.play .echo{animation:none}.cta:active{transform:none}}
+.gate{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;width:100%;padding:1.5rem;border:0;background:var(--field);color:var(--ink);font:inherit;text-align:center;cursor:pointer;transition:opacity .4s,visibility .4s;-webkit-tap-highlight-color:transparent}
+.gate .name{font-weight:900;font-stretch:100%;font-size:clamp(3rem,16vw,6rem);line-height:.85;letter-spacing:-.03em}
+.gate .enter{margin-top:1.75rem;padding:.875rem 1.5rem;background:var(--btn);color:var(--btn-ink);font-weight:800;font-stretch:115%;font-size:1.125rem}
+.gate.gone{opacity:0;visibility:hidden}
+@media (prefers-reduced-motion:reduce){.title.playing .echo{animation:none}.play .echo{animation:none}.cta:active{transform:none}.gate{transition:none}}
 </style>
 </head>
 <body>
+<button class="gate" id="gate" type="button"><span class="artist">LICOEN</span><span class="name">We Go Again</span><span class="enter">Tap to enter</span></button>
 <div class="player">
   <button id="sound" type="button"><span class="ico" aria-hidden="true"></span><span class="sr" id="soundText">Play</span></button>
   <button id="shuffle" type="button" aria-label="Shuffle to another instrumental"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M1 4h2.5c4 0 5 8 9 8H15M1 12h2.5c1.6 0 2.7-1.3 3.6-2.8M8.9 6.8C9.800 5.300 10.900 4 12.500 4H15M12.500 1.500 15 4l-2.500 2.500M12.500 9.500 15 12l-2.500 2.500"/></svg></button>
@@ -279,7 +284,7 @@ const show = () => {
   $("soundText").textContent = on ? "Stop" : "Play";
   $("state").textContent = on ? "Instrumental" : waiting ? "Tap to play instrumental" : "Instrumental stopped";
   $("title").classList.toggle("playing", on);
-  if (on) waiting = false;
+  if (on) { waiting = false; $("gate").classList.add("gone"); }
 };
 const fail = () => { $("state").textContent = "Music"; $("track").textContent = "Couldn’t play here"; };
 const start = async () => {
@@ -327,6 +332,15 @@ const toggle = () => {
 $("sound").addEventListener("click", toggle);
 $("label").addEventListener("click", toggle);
 $("shuffle").addEventListener("click", () => { waiting = false; ctx.resume(); start().catch(fail); });
+// Browsers only allow sound after a tap, so the intro screen asks for one.
+// It closes by itself if the browser lets the music start without it.
+$("gate").addEventListener("click", () => {
+  waiting = false;
+  ctx.resume().catch(() => {});
+  $("gate").classList.add("gone");
+  const t = $("title");
+  t.classList.remove("play"); void t.offsetWidth; t.classList.add("play");
+});
 // The first song is loaded right away. If the browser blocks sound on opening,
 // the first tap or key press anywhere on the page starts it.
 start().catch(fail);
