@@ -107,6 +107,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .gate .name{margin:.25rem 0 0;font-weight:800;font-stretch:58%;text-transform:uppercase;font-size:clamp(4rem,24vw,9rem);line-height:.78}
 .gate .enter{margin-top:1.5rem;font-family:var(--serif);font-style:italic;font-size:1.25rem;text-decoration:underline;text-underline-offset:.25em;animation:breathe 2.4s ease-in-out infinite}
 @keyframes breathe{50%{opacity:.45}}
+/* While the intro is up, the page behind it must not scroll, and the intro reaches
+   under the browser bar so nothing shows through when the bar slides away. */
+html:has(.gate:not(.gone)),html:has(.gate:not(.gone)) body{overflow:hidden;overscroll-behavior:none}
+.gate{touch-action:none;overscroll-behavior:none;bottom:calc(100svh - 100lvh);padding-bottom:calc(2.5rem + env(safe-area-inset-bottom,0px) + 100lvh - 100svh)}
 .gate.gone{opacity:0;visibility:hidden}
 @media (min-width:40rem){.gate{align-items:center;justify-content:center;text-align:center}}
 @media (prefers-reduced-motion:reduce){.title.playing .echo{animation:none}.play .echo{animation:none}.cta:active{transform:none}.gate{transition:none}.gate .enter{animation:none}}
