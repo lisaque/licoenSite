@@ -8,42 +8,41 @@
 <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Anybody";src:url("fonts/anybody.woff2") format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+/* Colours are taken from the We Go Again cover. */
 :root{
   color-scheme:dark;
-  --field:#0c121e; --ink:#ffe9a6; --soft:#b4bfd4; --line:#2c384f;
-  --btn:#ffe9a6; --btn-ink:#0c121e;
+  --field:#15110f; --ink:#efe6cf; --soft:#a99c87; --line:#3a312a;
+  --acid:#d4c56a;
+  --serif:Georgia,"Times New Roman",serif;
   box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
 }
 *,*::before,*::after{box-sizing:border-box}
 html{background:var(--field)}
-body{margin:0;background:var(--field);color:var(--ink);font-family:"Anybody","Arial Black",Arial,sans-serif;font-size:1.0625rem;line-height:1.45}
-main{max-width:34rem;margin:0 auto;padding:.5rem 1.25rem 3rem}
-.artist{margin:0;font-weight:800;font-stretch:150%;font-size:1.125rem}
+body{margin:0;background:var(--field);color:var(--ink);font-family:"Anybody","Arial Narrow",Arial,sans-serif;font-size:1.0625rem;line-height:1.45}
+/* Film grain over everything. */
+body::after{content:"";position:fixed;inset:0;z-index:30;pointer-events:none;opacity:.13;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--field);z-index:10}
+
+.hero{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:62vh;min-height:62svh;padding:.75rem 1.25rem 1.75rem;background:linear-gradient(to bottom,rgba(21,17,15,.55),rgba(21,17,15,0) 28%,rgba(21,17,15,.15) 55%,var(--field)),url("img/cover.jpg") center 30%/cover}
+.hero>*{width:100%;max-width:34rem;margin-inline:auto}
+main{max-width:34rem;margin:0 auto;padding:0 1.25rem 3rem}
+.artist{margin:0;font-weight:800;font-stretch:125%;font-size:1rem;letter-spacing:.01em}
 
 header{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center}
-.pages summary{display:flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.25rem .875rem;border:1px solid var(--line);font-weight:700;font-size:1rem;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+.pages summary{display:flex;align-items:center;gap:.35rem;min-height:2.75rem;font-family:var(--serif);font-style:italic;font-size:1.0625rem;cursor:pointer;list-style:none;text-decoration:underline;text-underline-offset:.25em;-webkit-tap-highlight-color:transparent}
 .pages summary::-webkit-details-marker{display:none}
-.pages summary::after{content:"+"}
-.pages[open] summary::after{content:"\2212"}
-.pages nav{position:absolute;right:0;top:calc(100% + .5rem);width:13rem;background:var(--field);border:1px solid var(--line)}
-.pages nav a{display:flex;align-items:center;min-height:2.875rem;padding:.25rem .875rem;color:inherit;text-decoration:none;font-weight:600;font-size:1rem}
-.pages nav a+a{border-top:1px solid var(--line)}
-.pages nav a:hover,.pages nav a:active{background:var(--btn);color:var(--btn-ink)}
+.pages summary::after{content:"\2193";font-style:normal;text-decoration:none;display:inline-block;transition:transform .2s}
+.pages[open] summary::after{transform:rotate(180deg)}
+.pages nav{position:absolute;right:0;top:100%;width:12rem;padding:.25rem 0;background:var(--field);border:1px solid var(--line)}
+.pages nav a{display:flex;align-items:center;min-height:2.625rem;padding:.25rem .875rem;color:inherit;text-decoration:none;font-weight:600;font-size:.9375rem}
+.pages nav a:hover,.pages nav a:active{color:var(--acid)}
 .more:empty{display:none}
-.single{list-style:none;margin:1.5rem 0 0;padding:0}
-.single li{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.25rem;border-top:1px solid var(--line)}
-.single li:last-child{border-bottom:1px solid var(--line)}
-.single b{font-weight:700}
-.get{display:flex;align-items:center;min-height:2.75rem;color:inherit;font-weight:600;font-size:1rem;text-underline-offset:.25em}
-.all{display:block;width:100%;min-height:3.25rem;margin-top:1.5rem;padding:.5rem .875rem;border:1px solid var(--line);background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer}
-.all:hover,.all:active{background:var(--btn);color:var(--btn-ink)}
 
 /* The title behaves like a delay effect: each repeat is quieter. */
-.title{display:block;width:100%;margin:2.25rem 0 0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.title span{display:block;font-weight:900;font-stretch:100%;font-size:clamp(4rem,23vw,8.25rem);line-height:.8;letter-spacing:-.03em;white-space:nowrap}
-.title .echo{height:.36em;overflow:hidden;display:flex;align-items:flex-end;line-height:.8}
+.title{display:block;width:100%;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.title span{display:block;font-weight:800;font-stretch:58%;text-transform:uppercase;font-size:clamp(5rem,33vw,11.5rem);line-height:.76;letter-spacing:-.01em;white-space:nowrap}
+.title .echo{height:.3em;overflow:hidden;display:flex;align-items:flex-end;line-height:.76}
 .echo:nth-of-type(3){opacity:.55}
 .echo:nth-of-type(4){opacity:.32}
 .echo:nth-of-type(5){opacity:.17}
@@ -55,50 +54,62 @@ h1{margin:0;font-size:inherit}
 .play .echo:nth-of-type(5){animation-delay:.48s}
 .play .echo:nth-of-type(6){animation-delay:.66s}
 @keyframes tail{from{opacity:0;transform:translateY(-.3em)}35%{opacity:1}}
-
 .title.playing .echo{animation:beat var(--beat,.8s) ease-out infinite}
 .title.playing .echo:nth-of-type(4){animation-delay:.07s}
 .title.playing .echo:nth-of-type(5){animation-delay:.14s}
 .title.playing .echo:nth-of-type(6){animation-delay:.21s}
 @keyframes beat{0%{transform:translateY(.1em)}60%,100%{transform:none}}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--field);z-index:10}
-.player{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;display:flex;align-items:center;padding:0 .75rem 0 .125rem;background:var(--field);color:#fff}
-.player button{flex:none;display:grid;place-items:center;width:2.25rem;height:2.75rem;padding:0;border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+
+.player{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;display:flex;align-items:center;padding:0 .75rem 0 .125rem;background:var(--field);color:var(--ink)}
+.player button{flex:none;display:grid;place-items:center;width:2.25rem;height:2.5rem;padding:0;border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .player button:active{opacity:.6}
-.player p{min-width:0;margin:0 0 0 .25rem;font-size:.75rem;font-weight:500;line-height:1.2;cursor:pointer}
+.player p{min-width:0;margin:0 0 0 .25rem;font-size:.75rem;font-weight:500;line-height:1.2;cursor:pointer;color:var(--soft)}
+.player #track{color:var(--ink)}
 .player button:focus-visible{outline-offset:-4px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .ico{flex:none;width:.5625rem;height:.5625rem;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
 .on .ico{clip-path:none}
-.status{margin:1.75rem 0 1rem;color:var(--soft)}
-.status strong{color:var(--ink);font-variant-numeric:tabular-nums}
-.cta{display:flex;align-items:center;justify-content:center;min-height:4rem;padding:.75rem 1.25rem;background:var(--btn);color:var(--btn-ink);font-weight:800;font-stretch:115%;font-size:1.25rem;text-decoration:none;text-align:center}
-.cta:active{transform:translateY(2px)}
-.where{margin:.875rem 0 0;color:var(--soft);font-size:.9375rem}
 
-h2{margin:3.5rem 0 .5rem;font-size:1.375rem;font-weight:800;line-height:1.2}
+.status{margin:.25rem 0 1.25rem;font-family:var(--serif);font-style:italic;font-size:1.375rem;line-height:1.25}
+.status strong{font-style:normal;font-variant-numeric:tabular-nums}
+.cta{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4.25rem;padding:.5rem 1.25rem;background:var(--acid);color:var(--field);font-weight:800;font-stretch:62%;text-transform:uppercase;font-size:1.875rem;letter-spacing:.01em;line-height:1;text-decoration:none}
+.cta::after{content:"\2192";font-stretch:100%}
+.cta:active{transform:translateY(2px)}
+.where{margin:.75rem 0 0;color:var(--soft);font-size:.875rem}
+
+h2{margin:4rem 0 .75rem;font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.75rem;line-height:1.2}
 ul{list-style:none;margin:0;padding:0}
-.songs li{border-top:1px solid var(--line)}
-.songs summary{display:flex;align-items:baseline;gap:1rem;padding:1rem 0;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+.songs{counter-reset:song}
+.songs li{counter-increment:song;border-top:1px solid var(--line)}
+.songs li:last-child{border-bottom:1px solid var(--line)}
+.songs summary{display:flex;align-items:baseline;gap:.875rem;padding:1rem 0;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
 .songs summary::-webkit-details-marker{display:none}
-.songs summary::after{content:"+";flex:none;width:1rem;text-align:center;font-weight:700}
-.songs details[open] summary::after{content:"\2212"}
-.songs b{flex:1;font-weight:700}
-.songs summary:hover b{text-decoration:underline;text-underline-offset:.2em}
-.songs small{color:var(--soft);font-size:.9375rem;font-weight:400;white-space:nowrap}
-.dsps{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;padding:.125rem 0 1.25rem}
-.dsps a{display:flex;align-items:center;min-height:3rem;padding:.5rem .875rem;line-height:1.15;border:1px solid var(--line);color:inherit;text-decoration:none;font-weight:600;font-size:1rem}
-.dsps .dl{grid-column:1/-1;justify-content:center;background:var(--btn);color:var(--btn-ink);font-weight:800}
-.dsps .ep~.dl{background:none;color:inherit;font-weight:600;text-align:center}
-.dsps a:hover,.dsps a:active,.dsps .ep~.dl:hover,.dsps .ep~.dl:active{background:var(--btn);color:var(--btn-ink)}
-.more{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;padding-top:1rem;border-top:1px solid var(--line)}
+.songs summary::before{content:counter(song,decimal-leading-zero);flex:none;color:var(--soft);font-size:.8125rem;font-variant-numeric:tabular-nums}
+.songs b{flex:1;font-weight:700;font-stretch:70%;text-transform:uppercase;font-size:1.375rem;line-height:1.05;letter-spacing:.01em}
+.songs summary:hover b{color:var(--acid)}
+.songs details[open] b{color:var(--acid)}
+.songs small{color:var(--soft);font-family:var(--serif);font-style:italic;font-size:.9375rem;white-space:nowrap}
+.dsps{display:flex;flex-wrap:wrap;gap:0 1.125rem;padding:0 0 1.25rem 1.75rem}
+.dsps a{display:inline-flex;align-items:center;min-height:2.5rem;color:var(--soft);font-size:.9375rem;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.25em}
+.dsps a:hover,.dsps a:active{color:var(--ink);text-decoration-color:currentColor}
+.dsps .dl{flex-basis:100%;color:var(--acid);font-weight:700;text-decoration:none}
+.dsps .dl::after{content:"\2193";margin-left:.4em}
+.dsps .ep~.dl{color:var(--ink);font-weight:500}
+.dsps .ep~.dl:last-of-type{margin-bottom:.5rem}
+.all{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:3.5rem;margin-top:1.5rem;padding:0;border:0;background:none;color:var(--acid);font:inherit;font-weight:700;text-align:left;cursor:pointer}
+.all::after{content:"\2193"}
+.all:hover,.all:active{color:var(--ink)}
+.more{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;margin-top:2rem}
 .more a{display:inline-block;padding:.625rem 0;color:inherit;text-underline-offset:.25em}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
-.gate{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;width:100%;padding:1.5rem;border:0;background:var(--field);color:var(--ink);font:inherit;text-align:center;cursor:pointer;transition:opacity .4s,visibility .4s;-webkit-tap-highlight-color:transparent}
-.gate .name{font-weight:900;font-stretch:100%;font-size:clamp(3rem,16vw,6rem);line-height:.85;letter-spacing:-.03em}
-.gate .enter{margin-top:1.75rem;padding:.875rem 1.5rem;background:var(--btn);color:var(--btn-ink);font-weight:800;font-stretch:115%;font-size:1.125rem}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--acid);outline-offset:4px}
+
+.gate{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;width:100%;padding:1.5rem 1.5rem calc(2.5rem + env(safe-area-inset-bottom,0px));border:0;background:linear-gradient(to bottom,rgba(21,17,15,.2),rgba(21,17,15,.85)),url("img/cover.jpg") center/cover var(--field);color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:opacity .5s,visibility .5s;-webkit-tap-highlight-color:transparent}
+.gate .name{margin:.25rem 0 0;font-weight:800;font-stretch:58%;text-transform:uppercase;font-size:clamp(4rem,24vw,9rem);line-height:.78}
+.gate .enter{margin-top:1.5rem;font-family:var(--serif);font-style:italic;font-size:1.25rem;text-decoration:underline;text-underline-offset:.25em;animation:breathe 2.4s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.45}}
 .gate.gone{opacity:0;visibility:hidden}
-@media (prefers-reduced-motion:reduce){.title.playing .echo{animation:none}.play .echo{animation:none}.cta:active{transform:none}.gate{transition:none}}
+@media (min-width:40rem){.gate{align-items:center;justify-content:center;text-align:center}}
+@media (prefers-reduced-motion:reduce){.title.playing .echo{animation:none}.play .echo{animation:none}.cta:active{transform:none}.gate{transition:none}.gate .enter{animation:none}}
 </style>
 </head>
 <body>
@@ -108,10 +119,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
   <button id="shuffle" type="button" aria-label="Shuffle to another instrumental"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M1 4h2.5c4 0 5 8 9 8H15M1 12h2.5c1.6 0 2.7-1.3 3.6-2.8M8.9 6.8C9.800 5.300 10.900 4 12.500 4H15M12.500 1.500 15 4l-2.500 2.500M12.500 9.500 15 12l-2.500 2.500"/></svg></button>
   <p id="label"><span id="state">Instrumental</span>: <span id="track">loading</span></p>
 </div>
-<main>
+<div class="hero">
   <header>
     <p class="artist">LICOEN</p>
-    <details class="pages" id="pages"><summary>Listen on:</summary>
+    <details class="pages" id="pages"><summary>listen</summary>
       <nav aria-label="LICOEN on streaming services">
         <a href="https://open.spotify.com/search/Licoen/artists" target="_blank" rel="noopener">Spotify</a>
         <a href="https://music.apple.com/us/artist/licoen/1582348072" target="_blank" rel="noopener">Apple Music</a>
@@ -134,16 +145,18 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
       <span class="echo" aria-hidden="true">again</span>
     </button>
   </h1>
+</div>
+<main>
 
-  <p class="status" id="status">New single, coming soon.</p>
-  <a class="cta" id="cta" href="https://ditto.fm/we-go-again-licoen" target="_blank" rel="noopener">Pre-save the song</a>
-  <p class="where" id="where">On Spotify, Apple Music, YouTube Music, Amazon, Deezer, Tidal, SoundCloud and more.</p>
+  <p class="status" id="status">New single. Coming soon.</p>
+  <a class="cta" id="cta" href="https://ditto.fm/we-go-again-licoen" target="_blank" rel="noopener">Pre-save it</a>
+  <p class="where" id="where">Lands on Spotify, Apple Music, YouTube, Amazon, Deezer, Tidal and SoundCloud.</p>
 
-  <h2>More from LICOEN</h2>
+  <h2>Older stuff</h2>
   <ul class="songs">
     <li><details name="song"><summary><b>Sorry I Can’t Feel the Love</b><small>Single, 2026</small></summary>
       <div class="dsps">
-        <a class="dl" href="downloads/licoen-sorry-i-cant-feel-the-love.mp3" download="LICOEN - Sorry I Can't Feel the Love.mp3">Download MP3</a>
+        <a class="dl" href="downloads/licoen-sorry-i-cant-feel-the-love.mp3" download="LICOEN - Sorry I Can't Feel the Love.mp3">Download</a>
         <a href="https://open.spotify.com/search/Licoen%20Sorry%20I%20Can%27t%20Feel%20the%20Love" target="_blank" rel="noopener">Spotify</a>
         <a href="https://www.youtube.com/watch?v=oqloXmzZ4Ms" target="_blank" rel="noopener">YouTube</a>
         <a href="https://music.youtube.com/search?q=Licoen%20Sorry%20I%20Can%27t%20Feel%20the%20Love" target="_blank" rel="noopener">YouTube Music</a>
@@ -172,7 +185,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
       </div></details></li>
     <li><details name="song"><summary><b>Self</b><small>Single, 2023</small></summary>
       <div class="dsps">
-        <a class="dl" href="downloads/licoen-self.mp3" download="LICOEN - Self.mp3">Download MP3</a>
+        <a class="dl" href="downloads/licoen-self.mp3" download="LICOEN - Self.mp3">Download</a>
         <a href="https://open.spotify.com/search/Licoen%20Self" target="_blank" rel="noopener">Spotify</a>
         <a href="https://music.apple.com/us/album/self-single/1709158878" target="_blank" rel="noopener">Apple Music</a>
         <a href="https://www.youtube.com/results?search_query=Licoen%20Self" target="_blank" rel="noopener">YouTube</a>
@@ -185,7 +198,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
       </div></details></li>
     <li><details name="song"><summary><b>A Bunch of Nothing</b><small>Single, 2023</small></summary>
       <div class="dsps">
-        <a class="dl" href="downloads/licoen-a-bunch-of-nothing.mp3" download="LICOEN - A Bunch of Nothing.mp3">Download MP3</a>
+        <a class="dl" href="downloads/licoen-a-bunch-of-nothing.mp3" download="LICOEN - A Bunch of Nothing.mp3">Download</a>
         <a href="https://open.spotify.com/search/Licoen%20A%20Bunch%20of%20Nothing" target="_blank" rel="noopener">Spotify</a>
         <a href="https://music.apple.com/us/album/a-bunch-of-nothing-single/1702731207" target="_blank" rel="noopener">Apple Music</a>
         <a href="https://www.youtube.com/results?search_query=Licoen%20A%20Bunch%20of%20Nothing" target="_blank" rel="noopener">YouTube</a>
@@ -198,7 +211,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
       </div></details></li>
     <li><details name="song"><summary><b>Way Things Going</b><small>Single, 2022</small></summary>
       <div class="dsps">
-        <a class="dl" href="downloads/licoen-way-things-going.mp3" download="LICOEN - Way Things Going.mp3">Download MP3</a>
+        <a class="dl" href="downloads/licoen-way-things-going.mp3" download="LICOEN - Way Things Going.mp3">Download</a>
         <a href="https://open.spotify.com/search/Licoen%20Way%20Things%20Going" target="_blank" rel="noopener">Spotify</a>
         <a href="https://music.apple.com/us/album/way-things-going-single/1639321731" target="_blank" rel="noopener">Apple Music</a>
         <a href="https://www.youtube.com/results?search_query=Licoen%20Way%20Things%20Going" target="_blank" rel="noopener">YouTube</a>
@@ -211,7 +224,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
       </div></details></li>
     <li><details name="song"><summary><b>What’s Mine</b><small>Single, 2021</small></summary>
       <div class="dsps">
-        <a class="dl" href="downloads/licoen-whats-mine.mp3" download="LICOEN - What's Mine.mp3">Download MP3</a>
+        <a class="dl" href="downloads/licoen-whats-mine.mp3" download="LICOEN - What's Mine.mp3">Download</a>
         <a href="https://open.spotify.com/search/Licoen%20What%27s%20Mine" target="_blank" rel="noopener">Spotify</a>
         <a href="https://www.youtube.com/results?search_query=Licoen%20What%27s%20Mine" target="_blank" rel="noopener">YouTube</a>
         <a href="https://music.youtube.com/search?q=Licoen%20What%27s%20Mine" target="_blank" rel="noopener">YouTube Music</a>
@@ -222,7 +235,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
         <a href="https://tidal.com/search?q=Licoen%20What%27s%20Mine" target="_blank" rel="noopener">Tidal</a>
       </div></details></li>
   </ul>
-  <button class="all" id="all" type="button">Download all songs (ZIP)</button>
+  <button class="all" id="all" type="button">Download everything (ZIP)</button>
   <div class="more" id="more"></div>
 </main>
 <script type="text/plain" class="track" data-name="Dont You Know (instrumental)" data-year="2025" data-bpm="85" data-src="music/dont-you-know.mp3"></script>
@@ -405,7 +418,7 @@ let saveFile = async (name, blob) => {
   setTimeout(() => URL.revokeObjectURL(a.href), 60000);
 };
 $("all").addEventListener("click", async () => {
-  const button = $("all"), label = "Download all songs (ZIP)";
+  const button = $("all"), label = "Download everything (ZIP)";
   button.disabled = true;
   try {
     const zip = await zipSongs((n, total) => { button.textContent = `Getting song ${n} of ${total}…`; });
