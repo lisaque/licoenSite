@@ -110,6 +110,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 /* While the intro is up, the page behind it must not scroll, and the intro reaches
    under the browser bar so nothing shows through when the bar slides away. */
 html:has(.gate:not(.gone)),html:has(.gate:not(.gone)) body{overflow:hidden;overscroll-behavior:none}
+html:has(.gate:not(.gone)) body{position:fixed;inset:0;width:100%}
 .gate{touch-action:none;overscroll-behavior:none;bottom:calc(100svh - 100lvh);padding-bottom:calc(2.5rem + env(safe-area-inset-bottom,0px) + 100lvh - 100svh)}
 .gate.gone{opacity:0;visibility:hidden}
 @media (min-width:40rem){.gate{align-items:center;justify-content:center;text-align:center}}
@@ -351,6 +352,12 @@ $("label").addEventListener("click", toggle);
 $("shuffle").addEventListener("click", () => { waiting = false; ctx.resume(); start().catch(fail); });
 // Browsers only allow sound after a tap, so the intro screen asks for one.
 // It closes by itself if the browser lets the music start without it.
+// Nothing scrolls while it is showing, by touch, mouse wheel or keyboard.
+const still = e => { if (!$("gate").classList.contains("gone")) e.preventDefault(); };
+for (const type of ["touchmove", "wheel"]) document.addEventListener(type, still, { passive: false });
+document.addEventListener("keydown", e => {
+  if (["PageDown", "PageUp", "ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) still(e);
+});
 $("gate").addEventListener("click", () => {
   waiting = false;
   ctx.resume().catch(() => {});
