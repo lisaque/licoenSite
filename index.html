@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LICOEN: We Go Again</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Pre-save We Go Again, the new single from LICOEN.">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Anybody";src:url("fonts/anybody.woff2") format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+:root{
+  color-scheme:dark;
+  --field:#0c121e; --ink:#ffe9a6; --soft:#b4bfd4; --line:#2c384f;
+  --btn:#ffe9a6; --btn-ink:#0c121e;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--field)}
+body{margin:0;background:var(--field);color:var(--ink);font-family:"Anybody","Arial Black",Arial,sans-serif;font-size:1.0625rem;line-height:1.45}
+main{max-width:34rem;margin:0 auto;padding:.5rem 1.25rem 3rem}
+.artist{margin:0;font-weight:800;font-stretch:150%;font-size:1.125rem}
+
+header{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center}
+.pages summary{display:flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.25rem .875rem;border:1px solid var(--line);font-weight:700;font-size:1rem;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+.pages summary::-webkit-details-marker{display:none}
+.pages summary::after{content:"+"}
+.pages[open] summary::after{content:"\2212"}
+.pages nav{position:absolute;right:0;top:calc(100% + .5rem);width:13rem;background:var(--field);border:1px solid var(--line)}
+.pages nav a{display:flex;align-items:center;min-height:2.875rem;padding:.25rem .875rem;color:inherit;text-decoration:none;font-weight:600;font-size:1rem}
+.pages nav a+a{border-top:1px solid var(--line)}
+.pages nav a:hover,.pages nav a:active{background:var(--btn);color:var(--btn-ink)}
+.more:empty{display:none}
+.single{list-style:none;margin:1.5rem 0 0;padding:0}
+.single li{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.25rem;border-top:1px solid var(--line)}
+.single li:last-child{border-bottom:1px solid var(--line)}
+.single b{font-weight:700}
+.get{display:flex;align-items:center;min-height:2.75rem;color:inherit;font-weight:600;font-size:1rem;text-underline-offset:.25em}
+.all{display:block;width:100%;min-height:3.25rem;margin-top:1.5rem;padding:.5rem .875rem;border:1px solid var(--line);background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.all:hover,.all:active{background:var(--btn);color:var(--btn-ink)}
+
+/* The title behaves like a delay effect: each repeat is quieter. */
+.title{display:block;width:100%;margin:2.25rem 0 0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.title span{display:block;font-weight:900;font-stretch:100%;font-size:clamp(4rem,23vw,8.25rem);line-height:.8;letter-spacing:-.03em;white-space:nowrap}
+.title .echo{height:.36em;overflow:hidden;display:flex;align-items:flex-end;line-height:.8}
+.echo:nth-of-type(3){opacity:.55}
+.echo:nth-of-type(4){opacity:.32}
+.echo:nth-of-type(5){opacity:.17}
+.echo:nth-of-type(6){opacity:.08}
+h1{margin:0;font-size:inherit}
+.play .echo{animation:tail .5s cubic-bezier(.2,.8,.3,1) backwards}
+.play .echo:nth-of-type(3){animation-delay:.12s}
+.play .echo:nth-of-type(4){animation-delay:.3s}
+.play .echo:nth-of-type(5){animation-delay:.48s}
+.play .echo:nth-of-type(6){animation-delay:.66s}
+@keyframes tail{from{opacity:0;transform:translateY(-.3em)}35%{opacity:1}}
+
+.title.playing .echo{animation:beat var(--beat,.8s) ease-out infinite}
+.title.playing .echo:nth-of-type(4){animation-delay:.07s}
+.title.playing .echo:nth-of-type(5){animation-delay:.14s}
+.title.playing .echo:nth-of-type(6){animation-delay:.21s}
+@keyframes beat{0%{transform:translateY(.1em)}60%,100%{transform:none}}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--field);z-index:10}
+.player{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;display:flex;align-items:center;padding:0 .75rem 0 .125rem;background:var(--field);color:#fff}
+.player button{flex:none;display:grid;place-items:center;width:2.25rem;height:2.75rem;padding:0;border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.player button:active{opacity:.6}
+.player p{min-width:0;margin:0 0 0 .25rem;font-size:.75rem;font-weight:500;line-height:1.2;cursor:pointer}
+.player button:focus-visible{outline-offset:-4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ico{flex:none;width:.5625rem;height:.5625rem;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.on .ico{clip-path:none}
+.status{margin:1.75rem 0 1rem;color:var(--soft)}
+.status strong{color:var(--ink);font-variant-numeric:tabular-nums}
+.cta{display:flex;align-items:center;justify-content:center;min-height:4rem;padding:.75rem 1.25rem;background:var(--btn);color:var(--btn-ink);font-weight:800;font-stretch:115%;font-size:1.25rem;text-decoration:none;text-align:center}
+.cta:active{transform:translateY(2px)}
+.where{margin:.875rem 0 0;color:var(--soft);font-size:.9375rem}
+
+h2{margin:3.5rem 0 .5rem;font-size:1.375rem;font-weight:800;line-height:1.2}
+ul{list-style:none;margin:0;padding:0}
+.songs li{border-top:1px solid var(--line)}
+.songs summary{display:flex;align-items:baseline;gap:1rem;padding:1rem 0;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+.songs summary::-webkit-details-marker{display:none}
+.songs summary::after{content:"+";flex:none;width:1rem;text-align:center;font-weight:700}
+.songs details[open] summary::after{content:"\2212"}
+.songs b{flex:1;font-weight:700}
+.songs summary:hover b{text-decoration:underline;text-underline-offset:.2em}
+.songs small{color:var(--soft);font-size:.9375rem;font-weight:400;white-space:nowrap}
+.dsps{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;padding:.125rem 0 1.25rem}
+.dsps a{display:flex;align-items:center;min-height:3rem;padding:.5rem .875rem;line-height:1.15;border:1px solid var(--line);color:inherit;text-decoration:none;font-weight:600;font-size:1rem}
+.dsps .dl{grid-column:1/-1;justify-content:center;background:var(--btn);color:var(--btn-ink);font-weight:800}
+.dsps .ep~.dl{background:none;color:inherit;font-weight:600;text-align:center}
+.dsps a:hover,.dsps a:active,.dsps .ep~.dl:hover,.dsps .ep~.dl:active{background:var(--btn);color:var(--btn-ink)}
+.more{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;padding-top:1rem;border-top:1px solid var(--line)}
+.more a{display:inline-block;padding:.625rem 0;color:inherit;text-underline-offset:.25em}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){.title.playing .echo{animation:none}.play .echo{animation:none}.cta:active{transform:none}}
+</style>
+</head>
+<body>
+<div class="player">
+  <button id="sound" type="button"><span class="ico" aria-hidden="true"></span><span class="sr" id="soundText">Play</span></button>
+  <button id="shuffle" type="button" aria-label="Shuffle to another instrumental"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M1 4h2.5c4 0 5 8 9 8H15M1 12h2.5c1.6 0 2.7-1.3 3.6-2.8M8.9 6.8C9.800 5.300 10.900 4 12.500 4H15M12.500 1.500 15 4l-2.500 2.500M12.500 9.500 15 12l-2.500 2.500"/></svg></button>
+  <p id="label"><span id="state">Instrumental</span>: <span id="track">loading</span></p>
+</div>
+<main>
+  <header>
+    <p class="artist">LICOEN</p>
+    <details class="pages" id="pages"><summary>Listen on:</summary>
+      <nav aria-label="LICOEN on streaming services">
+        <a href="https://open.spotify.com/search/Licoen/artists" target="_blank" rel="noopener">Spotify</a>
+        <a href="https://music.apple.com/us/artist/licoen/1582348072" target="_blank" rel="noopener">Apple Music</a>
+        <a href="https://www.youtube.com/results?search_query=Licoen" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://music.youtube.com/search?q=Licoen" target="_blank" rel="noopener">YouTube Music</a>
+        <a href="https://music.amazon.com/artists/B09DBFP83C/licoen" target="_blank" rel="noopener">Amazon Music</a>
+        <a href="https://www.deezer.com/search/Licoen/artist" target="_blank" rel="noopener">Deezer</a>
+        <a href="https://audiomack.com/licoen" target="_blank" rel="noopener">Audiomack</a>
+        <a href="https://soundcloud.com/licoen" target="_blank" rel="noopener">SoundCloud</a>
+        <a href="https://tidal.com/search?q=Licoen" target="_blank" rel="noopener">Tidal</a>
+      </nav></details>
+  </header>
+  <h1>
+    <button class="title play" id="title" type="button" aria-label="We Go Again. Replay the title animation">
+      <span aria-hidden="true">We go</span>
+      <span aria-hidden="true">again</span>
+      <span class="echo" aria-hidden="true">again</span>
+      <span class="echo" aria-hidden="true">again</span>
+      <span class="echo" aria-hidden="true">again</span>
+      <span class="echo" aria-hidden="true">again</span>
+    </button>
+  </h1>
+
+  <p class="status" id="status">New single, coming soon.</p>
+  <a class="cta" id="cta" href="https://ditto.fm/we-go-again-licoen" target="_blank" rel="noopener">Pre-save the song</a>
+  <p class="where" id="where">On Spotify, Apple Music, YouTube Music, Amazon, Deezer, Tidal, SoundCloud and more.</p>
+
+  <h2>More from LICOEN</h2>
+  <ul class="songs">
+    <li><details name="song"><summary><b>Sorry I Can’t Feel the Love</b><small>Single, 2026</small></summary>
+      <div class="dsps">
+        <a class="dl" href="downloads/licoen-sorry-i-cant-feel-the-love.mp3" download="LICOEN - Sorry I Can't Feel the Love.mp3">Download MP3</a>
+        <a href="https://open.spotify.com/search/Licoen%20Sorry%20I%20Can%27t%20Feel%20the%20Love" target="_blank" rel="noopener">Spotify</a>
+        <a href="https://www.youtube.com/watch?v=oqloXmzZ4Ms" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://music.youtube.com/search?q=Licoen%20Sorry%20I%20Can%27t%20Feel%20the%20Love" target="_blank" rel="noopener">YouTube Music</a>
+        <a href="https://www.amazon.com/Sorry-I-Cant-Feel-Love/dp/B0GHT6BP66" target="_blank" rel="noopener">Amazon Music</a>
+        <a href="https://www.deezer.com/search/Licoen%20Sorry%20I%20Can%27t%20Feel%20the%20Love" target="_blank" rel="noopener">Deezer</a>
+        <a href="https://audiomack.com/licoen" target="_blank" rel="noopener">Audiomack</a>
+        <a href="https://soundcloud.com/licoen" target="_blank" rel="noopener">SoundCloud</a>
+        <a href="https://tidal.com/search?q=Licoen%20Sorry%20I%20Can%27t%20Feel%20the%20Love" target="_blank" rel="noopener">Tidal</a>
+      </div></details></li>
+    <li><details name="song"><summary><b>How About Tomorrow</b><small>EP, 2025</small></summary>
+      <div class="dsps">
+        <a class="dl ep" href="downloads/licoen-how-about-tomorrow-ep.zip" download="LICOEN - How About Tomorrow EP.zip">Download the full EP (ZIP)</a>
+        <a class="dl" href="downloads/licoen-dont-you-know.mp3" download="LICOEN - Dont You Know.mp3">Download Dont You Know</a>
+        <a class="dl" href="downloads/licoen-maybe-one-last-time.mp3" download="LICOEN - Maybe One Last Time.mp3">Download Maybe One Last Time</a>
+        <a class="dl" href="downloads/licoen-how-about-tomorrow.mp3" download="LICOEN - How About Tomorrow.mp3">Download How About Tomorrow</a>
+        <a class="dl" href="downloads/licoen-will-u-pick-up-when-da-money-call.mp3" download="LICOEN - Will U Pick up When Da Money Call.mp3">Download Will U Pick up When Da Money Call</a>
+        <a href="https://open.spotify.com/search/Licoen%20How%20About%20Tomorrow" target="_blank" rel="noopener">Spotify</a>
+        <a href="https://music.apple.com/us/album/how-about-tomorrow-ep/1835747734" target="_blank" rel="noopener">Apple Music</a>
+        <a href="https://www.youtube.com/results?search_query=Licoen%20How%20About%20Tomorrow" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://music.youtube.com/search?q=Licoen%20How%20About%20Tomorrow" target="_blank" rel="noopener">YouTube Music</a>
+        <a href="https://music.amazon.com/artists/B09DBFP83C/licoen" target="_blank" rel="noopener">Amazon Music</a>
+        <a href="https://www.deezer.com/search/Licoen%20How%20About%20Tomorrow" target="_blank" rel="noopener">Deezer</a>
+        <a href="https://audiomack.com/licoen/album/how-about-tomorrow" target="_blank" rel="noopener">Audiomack</a>
+        <a href="https://soundcloud.com/licoen" target="_blank" rel="noopener">SoundCloud</a>
+        <a href="https://tidal.com/search?q=Licoen%20How%20About%20Tomorrow" target="_blank" rel="noopener">Tidal</a>
+      </div></details></li>
+    <li><details name="song"><summary><b>Self</b><small>Single, 2023</small></summary>
+      <div class="dsps">
+        <a class="dl" href="downloads/licoen-self.mp3" download="LICOEN - Self.mp3">Download MP3</a>
+        <a href="https://open.spotify.com/search/Licoen%20Self" target="_blank" rel="noopener">Spotify</a>
+        <a href="https://music.apple.com/us/album/self-single/1709158878" target="_blank" rel="noopener">Apple Music</a>
+        <a href="https://www.youtube.com/results?search_query=Licoen%20Self" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://music.youtube.com/search?q=Licoen%20Self" target="_blank" rel="noopener">YouTube Music</a>
+        <a href="https://music.amazon.com/artists/B09DBFP83C/licoen" target="_blank" rel="noopener">Amazon Music</a>
+        <a href="https://www.deezer.com/search/Licoen%20Self" target="_blank" rel="noopener">Deezer</a>
+        <a href="https://audiomack.com/licoen/song/self" target="_blank" rel="noopener">Audiomack</a>
+        <a href="https://soundcloud.com/licoen" target="_blank" rel="noopener">SoundCloud</a>
+        <a href="https://tidal.com/search?q=Licoen%20Self" target="_blank" rel="noopener">Tidal</a>
+      </div></details></li>
+    <li><details name="song"><summary><b>A Bunch of Nothing</b><small>Single, 2023</small></summary>
+      <div class="dsps">
+        <a class="dl" href="downloads/licoen-a-bunch-of-nothing.mp3" download="LICOEN - A Bunch of Nothing.mp3">Download MP3</a>
+        <a href="https://open.spotify.com/search/Licoen%20A%20Bunch%20of%20Nothing" target="_blank" rel="noopener">Spotify</a>
+        <a href="https://music.apple.com/us/album/a-bunch-of-nothing-single/1702731207" target="_blank" rel="noopener">Apple Music</a>
+        <a href="https://www.youtube.com/results?search_query=Licoen%20A%20Bunch%20of%20Nothing" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://music.youtube.com/search?q=Licoen%20A%20Bunch%20of%20Nothing" target="_blank" rel="noopener">YouTube Music</a>
+        <a href="https://www.amazon.com/Bunch-Nothing-Licoen/dp/B0CFRK591R" target="_blank" rel="noopener">Amazon Music</a>
+        <a href="https://www.deezer.com/search/Licoen%20A%20Bunch%20of%20Nothing" target="_blank" rel="noopener">Deezer</a>
+        <a href="https://audiomack.com/licoen" target="_blank" rel="noopener">Audiomack</a>
+        <a href="https://soundcloud.com/licoen" target="_blank" rel="noopener">SoundCloud</a>
+        <a href="https://tidal.com/search?q=Licoen%20A%20Bunch%20of%20Nothing" target="_blank" rel="noopener">Tidal</a>
+      </div></details></li>
+    <li><details name="song"><summary><b>Way Things Going</b><small>Single, 2022</small></summary>
+      <div class="dsps">
+        <a class="dl" href="downloads/licoen-way-things-going.mp3" download="LICOEN - Way Things Going.mp3">Download MP3</a>
+        <a href="https://open.spotify.com/search/Licoen%20Way%20Things%20Going" target="_blank" rel="noopener">Spotify</a>
+        <a href="https://music.apple.com/us/album/way-things-going-single/1639321731" target="_blank" rel="noopener">Apple Music</a>
+        <a href="https://www.youtube.com/results?search_query=Licoen%20Way%20Things%20Going" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://music.youtube.com/search?q=Licoen%20Way%20Things%20Going" target="_blank" rel="noopener">YouTube Music</a>
+        <a href="https://music.amazon.com/artists/B09DBFP83C/licoen" target="_blank" rel="noopener">Amazon Music</a>
+        <a href="https://www.deezer.com/search/Licoen%20Way%20Things%20Going" target="_blank" rel="noopener">Deezer</a>
+        <a href="https://audiomack.com/licoen" target="_blank" rel="noopener">Audiomack</a>
+        <a href="https://soundcloud.com/licoen" target="_blank" rel="noopener">SoundCloud</a>
+        <a href="https://tidal.com/search?q=Licoen%20Way%20Things%20Going" target="_blank" rel="noopener">Tidal</a>
+      </div></details></li>
+    <li><details name="song"><summary><b>What’s Mine</b><small>Single, 2021</small></summary>
+      <div class="dsps">
+        <a class="dl" href="downloads/licoen-whats-mine.mp3" download="LICOEN - What's Mine.mp3">Download MP3</a>
+        <a href="https://open.spotify.com/search/Licoen%20What%27s%20Mine" target="_blank" rel="noopener">Spotify</a>
+        <a href="https://www.youtube.com/results?search_query=Licoen%20What%27s%20Mine" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://music.youtube.com/search?q=Licoen%20What%27s%20Mine" target="_blank" rel="noopener">YouTube Music</a>
+        <a href="https://music.amazon.com/artists/B09DBFP83C/licoen" target="_blank" rel="noopener">Amazon Music</a>
+        <a href="https://www.deezer.com/search/Licoen%20What%27s%20Mine" target="_blank" rel="noopener">Deezer</a>
+        <a href="https://audiomack.com/licoen" target="_blank" rel="noopener">Audiomack</a>
+        <a href="https://soundcloud.com/licoen/whats-mine" target="_blank" rel="noopener">SoundCloud</a>
+        <a href="https://tidal.com/search?q=Licoen%20What%27s%20Mine" target="_blank" rel="noopener">Tidal</a>
+      </div></details></li>
+  </ul>
+  <button class="all" id="all" type="button">Download all songs (ZIP)</button>
+  <div class="more" id="more"></div>
+</main>
+<script type="text/plain" class="track" data-name="Dont You Know (instrumental)" data-year="2025" data-bpm="85" data-src="music/dont-you-know.mp3"></script>
+<script type="text/plain" class="track" data-name="How About Tomorrow (instrumental)" data-year="2025" data-bpm="132" data-src="music/how-about-tomorrow.mp3"></script>
+<script type="text/plain" class="track" data-name="Will U Pick up When Da Money Call (instrumental)" data-year="2025" data-bpm="94" data-src="music/will-u-pick-up.mp3"></script>
+<script type="text/plain" class="track" data-name="Maybe One Last Time (instrumental)" data-year="2025" data-bpm="65" data-src="music/maybe-one-last-time.mp3"></script>
+<script type="text/plain" class="track" data-name="Way Things Going (instrumental)" data-year="2022" data-bpm="170" data-src="music/way-things-going.mp3"></script>
+<script type="text/plain" class="track" data-name="A Bunch of Nothing (instrumental)" data-year="2023" data-bpm="164" data-src="music/a-bunch-of-nothing.mp3"></script>
+<script>
+// Add social links here.
+const SOCIALS = [];     // e.g. [["Instagram","https://instagram.com/…"]]
+
+const $ = id => document.getElementById(id);
+$("title").addEventListener("click", () => {
+  const t = $("title");
+  t.classList.remove("play"); void t.offsetWidth; t.classList.add("play");
+});
+document.addEventListener("click", e => {
+  if (!$("pages").contains(e.target)) $("pages").open = false;
+});
+for (const [name, url] of SOCIALS) {
+  const a = document.createElement("a");
+  a.href = url; a.textContent = name; a.target = "_blank"; a.rel = "noopener";
+  $("more").append(a);
+}
+
+// Background music. It shuffles every <script class="track"> on the page, starts
+// by itself when the page opens, and begins each song 10 to 30 seconds in.
+// The files are mastered at about 20% volume, and LEVEL halves that to about 10%.
+const LEVEL = 0.5;
+const RISE = 10; // seconds the volume takes to come up on the first song
+const tracks = [...document.querySelectorAll("script.track")];
+const ctx = new (window.AudioContext || window.webkitAudioContext)();
+const master = ctx.createGain();
+master.connect(ctx.destination);
+let source, queue = [], last = null, turn = 0, risen = false, waiting = true;
+const nextTrack = () => {
+  if (!queue.length) {
+    queue = [...tracks];
+    for (let i = queue.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [queue[i], queue[j]] = [queue[j], queue[i]];
+    }
+    if (last) {
+      if (queue.length > 1 && queue[0] === last) queue.push(queue.shift());
+    } else {
+      // Any song can open a visit, except the one that opened this visitor's last visit.
+      let before = "";
+      try { before = localStorage.getItem("opener") || ""; } catch {}
+      if (queue.length > 1 && queue[0].dataset.name === before) queue.push(queue.shift());
+      try { localStorage.setItem("opener", queue[0].dataset.name); } catch {}
+    }
+  }
+  return last = queue.shift();
+};
+const show = () => {
+  const on = ctx.state === "running";
+  $("sound").classList.toggle("on", on);
+  $("soundText").textContent = on ? "Stop" : "Play";
+  $("state").textContent = on ? "Instrumental" : waiting ? "Tap to play instrumental" : "Instrumental stopped";
+  $("title").classList.toggle("playing", on);
+  if (on) waiting = false;
+};
+const fail = () => { $("state").textContent = "Music"; $("track").textContent = "Couldn’t play here"; };
+const start = async () => {
+  const mine = ++turn;
+  if (source) { source.onended = null; source.stop(); source = null; }
+  const track = nextTrack();
+  $("track").textContent = track.dataset.name.replace(" (instrumental)", "")
+    + (track.dataset.year ? ` (${track.dataset.year})` : "");
+  let data;
+  if (track.dataset.src) {
+    const file = await fetch(track.dataset.src);
+    if (!file.ok) throw new Error("Missing " + track.dataset.src);
+    data = await file.arrayBuffer();
+  } else {
+    data = Uint8Array.from(atob(track.textContent.trim()), c => c.charCodeAt(0)).buffer;
+  }
+  if (mine !== turn) return;
+  const audio = await ctx.decodeAudioData(data);
+  if (mine !== turn) return;
+  const now = ctx.currentTime;
+  if (!risen) {
+    // First song of the visit: rise from almost silent to the normal low level.
+    risen = true;
+    master.gain.setValueAtTime(0.01, now);
+    master.gain.exponentialRampToValueAtTime(LEVEL, now + RISE);
+  }
+  const fade = ctx.createGain();
+  fade.gain.setValueAtTime(0, now);
+  fade.gain.linearRampToValueAtTime(1, now + 0.8);
+  fade.connect(master);
+  source = ctx.createBufferSource();
+  source.buffer = audio;
+  source.connect(fade);
+  source.onended = () => start().catch(fail);
+  source.start(now, 10 + Math.random() * 20);
+  // The title pulses on every second beat, or every beat for slower songs.
+  const bpm = +track.dataset.bpm;
+  $("title").style.setProperty("--beat", (bpm > 120 ? 120 : 60) / bpm + "s");
+};
+ctx.addEventListener("statechange", show);
+const toggle = () => {
+  waiting = false;
+  ctx.state === "running" ? ctx.suspend() : ctx.resume();
+};
+$("sound").addEventListener("click", toggle);
+$("label").addEventListener("click", toggle);
+$("shuffle").addEventListener("click", () => { waiting = false; ctx.resume(); start().catch(fail); });
+// The first song is loaded right away. If the browser blocks sound on opening,
+// the first tap or key press anywhere on the page starts it.
+start().catch(fail);
+ctx.resume().catch(() => {});
+for (const type of ["pointerup", "touchend", "click", "keydown"]) {
+  document.addEventListener(type, e => {
+    if (waiting && !e.target.closest?.("a, .player")) ctx.resume().catch(() => {});
+  }, true);
+}
+show();
+// Stop when a fan leaves for a streaming service or closes the page.
+document.addEventListener("click", e => {
+  if (e.target.closest("a:not([download])")) { waiting = false; ctx.suspend(); }
+});
+document.addEventListener("visibilitychange", () => { if (document.hidden) ctx.suspend(); });
+
+// "Download all songs" collects every MP3 linked on the page into one ZIP.
+const zipSongs = async progress => {
+  const links = [...document.querySelectorAll('a[download$=".mp3"]')];
+  const table = Uint32Array.from({ length: 256 }, (_, n) => {
+    for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1;
+    return n;
+  });
+  const parts = [], index = [];
+  let offset = 0, indexSize = 0;
+  for (const [i, link] of links.entries()) {
+    progress(i + 1, links.length);
+    const file = await fetch(link.getAttribute("href"));
+    if (!file.ok) throw new Error("Missing " + link.download);
+    const data = new Uint8Array(await file.arrayBuffer());
+    const name = new TextEncoder().encode("LICOEN/" + link.download);
+    let crc = -1;
+    for (const byte of data) crc = table[(crc ^ byte) & 255] ^ (crc >>> 8);
+    crc = (crc ^ -1) >>> 0;
+    // Shared by the file header and the index: version, UTF-8 names, stored, date, sizes.
+    const info = new DataView(new ArrayBuffer(26));
+    [[0, 20], [2, 0x800], [8, 0x5c21]].forEach(([at, v]) => info.setUint16(at, v, true));
+    [[10, crc], [14, data.length], [18, data.length]].forEach(([at, v]) => info.setUint32(at, v, true));
+    info.setUint16(22, name.length, true);
+    parts.push(new Uint8Array([80, 75, 3, 4]), info.buffer, name, data);
+    const tail = new DataView(new ArrayBuffer(14));
+    tail.setUint32(10, offset, true);
+    index.push(new Uint8Array([80, 75, 1, 2, 20, 0]), info.buffer, tail.buffer, name);
+    offset += 30 + name.length + data.length;
+    indexSize += 46 + name.length;
+  }
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true);
+  end.setUint16(8, links.length, true);
+  end.setUint16(10, links.length, true);
+  end.setUint32(12, indexSize, true);
+  end.setUint32(16, offset, true);
+  return new Blob([...parts, ...index, end.buffer], { type: "application/zip" });
+};
+let saveFile = async (name, blob) => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+};
+$("all").addEventListener("click", async () => {
+  const button = $("all"), label = "Download all songs (ZIP)";
+  button.disabled = true;
+  try {
+    const zip = await zipSongs((n, total) => { button.textContent = `Getting song ${n} of ${total}…`; });
+    button.textContent = "Saving…";
+    await saveFile("LICOEN - All songs.zip", zip);
+    button.textContent = "Done";
+  } catch (err) {
+    button.textContent = err?.code === "declined" ? label : "Couldn’t save. Try again";
+  }
+  button.disabled = false;
+  setTimeout(() => { button.textContent = label; }, 3500);
+});
+</script>
+</body>
+</html>
