@@ -1,0 +1,64 @@
+# Publishes the We Go Again release at 00:00 on 31 December, German time
+# (23:00 UTC on 30 December). The release files are kept encrypted in
+# .release/ until then, so the new songs can't be downloaded early.
+name: Release We Go Again
+
+on:
+  schedule:
+    # GitHub can start scheduled runs late, so start an hour early and wait.
+    - cron: "0 22 30 12 *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "test = only check the files decrypt; release-now = publish immediately"
+        type: choice
+        options: [test, release-now]
+        default: test
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      RELEASE_AT: "2026-12-30T23:00:00Z"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check there is something to release
+        id: check
+        run: |
+          if [ -f .release/release.tar.enc ]; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "Already released, nothing to do."; fi
+
+      - name: Decrypt the release files
+        if: steps.check.outputs.go
+        env:
+          RELEASE_KEY: ${{ secrets.RELEASE_KEY }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/release"
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in .release/release.tar.enc -pass env:RELEASE_KEY \
+            | tar -x -C "$RUNNER_TEMP/release"
+          find "$RUNNER_TEMP/release" -type f -printf "%10s %P\n"
+
+      - name: Wait until 00:00 German time
+        if: steps.check.outputs.go && github.event_name == 'schedule'
+        run: |
+          wait=$(( $(date -u -d "$RELEASE_AT" +%s) - $(date -u +%s) ))
+          if [ "$wait" -gt 0 ]; then echo "Waiting $wait seconds"; sleep "$wait"; fi
+
+      - name: Publish
+        if: steps.check.outputs.go && (github.event_name == 'schedule' || inputs.mode == 'release-now')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp -r "$RUNNER_TEMP/release/." .
+          git rm -q -r .release
+          git config user.name "LICOEN"
+          git config user.email "107567896+lisaque@users.noreply.github.com"
+          git add -A
+          git commit -m "We Go Again is out"
+          git push
+          # Pushes made by Actions don't always start a Pages build, so ask for one.
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"
