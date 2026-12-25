@@ -271,7 +271,7 @@ for (const [name, url] of SOCIALS) {
 // by itself when the page opens, and begins each song 10 to 30 seconds in.
 // The files are mastered at about 20% volume, and LEVEL halves that to about 10%.
 const LEVEL = 0.5;
-const RISE = 10; // seconds the volume takes to come up on the first song
+const RISE = 3; // seconds the volume takes to come up from silence on the first song
 const tracks = [...document.querySelectorAll("script.track")];
 const ctx = new (window.AudioContext || window.webkitAudioContext)();
 const master = ctx.createGain();
@@ -324,10 +324,10 @@ const start = async () => {
   if (mine !== turn) return;
   const now = ctx.currentTime;
   if (!risen) {
-    // First song of the visit: rise from almost silent to the normal low level.
+    // First song of the visit: rise evenly from silence to the normal low level.
     risen = true;
-    master.gain.setValueAtTime(0.01, now);
-    master.gain.exponentialRampToValueAtTime(LEVEL, now + RISE);
+    master.gain.setValueAtTime(0, now);
+    master.gain.linearRampToValueAtTime(LEVEL, now + RISE);
   }
   const fade = ctx.createGain();
   fade.gain.setValueAtTime(0, now);
